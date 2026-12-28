@@ -5,12 +5,14 @@
 [data-prtl="rtl"] { direction: rtl !important; }
 [data-prtl="ltr"] { direction: ltr !important; }
 
-/* Columns aligned in the Markdown itself (:---:) carry a style and keep it. */
-[data-prtl]:not([style*="text-align"]) { text-align: start !important; }
+/* Columns centred in the Markdown itself (:---:) stay centred. */
+[data-prtl]:not([style*="center"]) { text-align: start !important; }
 
 /* An English item in a Persian list or table stays next to its bullet, in its column. */
+[data-prtl="rtl"] > li[data-prtl="ltr"] { direction: rtl !important; unicode-bidi: plaintext !important; }
 [data-prtl="rtl"] > li[data-prtl="ltr"],
-table[data-prtl="rtl"] :is(td, th)[data-prtl="ltr"]:not([style*="text-align"]) { text-align: right !important; }
+[data-prtl="rtl"] > li > p[data-prtl="ltr"],
+table[data-prtl="rtl"] :is(td, th)[data-prtl="ltr"]:not([style*="center"]) { text-align: right !important; }
 
 pre, pre * { direction: ltr !important; text-align: left !important; }
 :not(pre) > code { direction: ltr !important; unicode-bidi: isolate !important; }
