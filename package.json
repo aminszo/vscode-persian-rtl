@@ -1,0 +1,14 @@
+{
+  "name": "persian-rtl-markdown",
+  "displayName": "Persian RTL for Markdown Preview",
+  "description": "Sets each line's direction in the Markdown preview by its whole text: lines with Persian are RTL even when they start with an English word, English-only lines and code stay LTR.",
+  "version": "1.0.0",
+  "publisher": "aminszo",
+  "license": "MIT",
+  "engines": { "vscode": "^1.70.0" },
+  "categories": ["Other"],
+  "contributes": {
+    "markdown.previewStyles": ["./preview.css"],
+    "markdown.previewScripts": ["./preview.js"]
+  }
+}

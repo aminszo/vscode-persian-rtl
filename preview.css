@@ -1,0 +1,19 @@
+/* Persian RTL for the Markdown preview; preview.js sets data-prtl. !important is there to win over
+   the dir="auto" that VS Code puts on every block. */
+
+[data-prtl] { unicode-bidi: isolate !important; }
+[data-prtl="rtl"] { direction: rtl !important; }
+[data-prtl="ltr"] { direction: ltr !important; }
+
+/* Columns aligned in the Markdown itself (:---:) carry a style and keep it. */
+[data-prtl]:not([style*="text-align"]) { text-align: start !important; }
+
+/* An English item in a Persian list or table stays next to its bullet, in its column. */
+[data-prtl="rtl"] > li[data-prtl="ltr"],
+table[data-prtl="rtl"] :is(td, th)[data-prtl="ltr"]:not([style*="text-align"]) { text-align: right !important; }
+
+pre, pre * { direction: ltr !important; text-align: left !important; }
+:not(pre) > code { direction: ltr !important; unicode-bidi: isolate !important; }
+
+/* VS Code draws the quote's bar on the left. */
+blockquote[data-prtl="rtl"] { border-left-width: 0 !important; border-right-width: 5px; border-right-style: solid; padding: 0 10px 0 16px; }
